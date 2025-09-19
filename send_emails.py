@@ -1,14 +1,3 @@
-#!/usr/bin/env python3
-"""
-send_emails.py
-
-- Reads emails from emails_extracted.txt
-- Optionally waits until 09:00 GST (UTC+4) to start sending
-- Sends individual emails with an optional CV.pdf attachment
-- Logs successes and failures
-
-Edit the CONFIG block below before running.
-"""
 
 import sys
 import time
@@ -23,21 +12,21 @@ from email.mime.base import MIMEBase
 from email import encoders
 
 # ----------------- CONFIG -----------------
-SENDER_EMAIL = "akhil200nair@gmail.com"         # <-- change
-SENDER_PASSWORD = "lhyl fuyu dhbh ajza"    # <-- change (use App Password for Gmail)
+SENDER_EMAIL = "YOUR EMAIL HERE"     
+SENDER_PASSWORD = "YOUR PASSWORD HERE"   
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 465         # 465 for SSL, 587 for STARTTLS
 USE_SSL = True          # True=SMTP_SSL; False=STARTTLS
-EMAILS_FILE = Path(r"C:\Users\Akhil.Nair\Downloads\emails_extracted.txt")   # one email per line
-CV_FILENAME = Path(r"C:\Users\Akhil.Nair\Downloads\AkhilNair-CV.pdf")                 # attachment (optional) - put in same folder
+EMAILS_FILE = Path(r"FILE PATH")   # one email per line
+CV_FILENAME = Path(r"FILE PATH")                 # attachment (optional) - put in same folder
 BATCH_SIZE = 50
 DELAY_BETWEEN_BATCHES = 60     # seconds
 DELAY_BETWEEN_EMAILS = 1       # seconds
 LOG_SUCCESS = Path("sent_success.log")
 LOG_FAIL = Path("sent_failed.log")
 TEST_MODE = False             # If True, only send to TEST_EMAILS below (helps test)
-TEST_EMAILS = ["akhil200nair@gmail.com"]  # replace with addresses to use while testing
-SCHEDULE_TO_9AM_GST = True     # If True, the script will wait until next 09:00 GST (UTC+4) before sending
+TEST_EMAILS = ["YOUR EMAIL"]  # replace with addresses to use while testing
+    
 # Email subject/body (customize)
 SUBJECT = "Application for Data Analyst Opportunities – Akhil Nair"
 BODY_TEMPLATE = """
